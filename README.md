@@ -41,3 +41,12 @@ must never be committed or added to `.env` with a real value in a shared repo.
 - TypeScript
 - React
 - Tailwind CSS
+
+## Repository layout
+
+This is a monorepo: the web app above lives at the repo root (`src/`,
+`supabase/`), and a native Expo app lives separately in
+[`apps/mobile`](apps/mobile/README.md) — its own `package.json`,
+`node_modules`, lint config and env vars, so working on one never touches the
+other. They share the audited planner and database types via re-export (see
+`apps/mobile/lib/core/README.md`) rather than maintaining two copies.

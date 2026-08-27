@@ -11,6 +11,10 @@ export default tseslint.config(
       "dist",
       ".output",
       ".vinxi",
+      // apps/* are independent projects with their own eslint config, lint
+      // script and dependency tree (see apps/mobile/eslint.config.js) — the
+      // web app's config must not reach across that boundary.
+      "apps",
       // Generated verbatim by external tooling ("do not edit directly") and
       // re-emitted in that tool's own formatting, not this repo's Prettier
       // style. Linting/reformatting them only churns a diff the next
